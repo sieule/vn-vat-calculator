@@ -4,7 +4,7 @@ A simple, interactive web tool that calculates Value Added Tax (VAT) for goods a
 
 ## 🚀 Live Demo
 
-Check out the live demo: [https://www.xn--msiu-goa8b.vn/github/vn-vat-calculator](https://www.xn--msiu-goa8b.vn/github/vn-vat-calculator)
+Check out the live demo: [https://www.sieu.io.vn/github/vn-vat-calculator](https://www.sieu.io.vn/github/vn-vat-calculator)
 
 ## ✨ Features
 
