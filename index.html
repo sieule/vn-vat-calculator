@@ -2,43 +2,90 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Công cụ tính thuế GTGT</title>
     <link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-    <div class="container">
-        <h1>Máy Tính VAT</h1>
-        <div class="form-group">
-            <label for="input1">Số tiền:</label>
-            <input type="text" id="input1" placeholder="Nhập số tiền"/>
-        </div>
-        <div class="form-group">
-            <label for="selected2">Thuế GTGT:</label>
-            <select id="selected2">
-                <option value="0">Không chịu thuế</option>
-                <option value="0">0%</option>
-                <option value="0.05">5%</option>
-                <option value="0.08">8%</option>
-                <option value="0.1">10%</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label for="selected3">Số tiền là:</label>
-            <select id="selected3">
-                <option value="chua">Chưa bao gồm VAT</option>
-                <option value="da">Đã bao gồm VAT</option>
-            </select>
-        </div>
-        <div class="results">
-            <h2>Kết quả:</h2>
-            <p>Giá trước thuế: <span id="output1">0</span> VND</p>
-            <p>Thuế GTGT (VAT): <span id="output2">0</span> VND</p>
-            <p>Giá sau thuế: <span id="output3">0</span> VND</p>
-        </div>
+    <a href="/" class="home-btn" title="Home">
+        <span aria-hidden="true">🏠</span>
+        <span data-i18n="button_home">Về trang chủ</span>
+    </a>
+
+    <div class="lang-selector">
+        <label for="langSelect" data-i18n="lang_label">Ngôn ngữ</label>
+        <select id="langSelect">
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+        </select>
     </div>
+
+    <main class="container">
+        <h1 data-i18n="heading">Máy Tính VAT</h1>
+
+        <div class="form-group">
+            <label for="input1" data-i18n="label_amount">Số tiền:</label>
+            <input type="text" id="input1"
+                   inputmode="numeric" autocomplete="off" spellcheck="false"
+                   data-i18n-placeholder="placeholder_amount"
+                   placeholder="Nhập số tiền"/>
+        </div>
+
+        <div class="form-group">
+            <label for="selected2" data-i18n="label_vat_rate">Thuế GTGT:</label>
+            <div class="select-wrap">
+                <select id="selected2">
+                    <option value="0"    data-i18n="vat_exempt">Không chịu thuế</option>
+                    <option value="0"    data-i18n="vat_0">0%</option>
+                    <option value="0.05" data-i18n="vat_5">5%</option>
+                    <option value="0.08" data-i18n="vat_8">8%</option>
+                    <option value="0.1"  data-i18n="vat_10">10%</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="selected3" data-i18n="label_price_type">Số tiền là:</label>
+            <div class="select-wrap">
+                <select id="selected3">
+                    <option value="chua" data-i18n="price_vat_exclusive">Chưa bao gồm VAT</option>
+                    <option value="da"   data-i18n="price_vat_inclusive">Đã bao gồm VAT</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="results">
+            <h2 data-i18n="heading_result">Kết quả:</h2>
+
+            <div class="result-row" data-type="before">
+                <span class="result-label" data-i18n="label_price_before">Giá trước thuế:</span>
+                <span class="result-value">
+                    <span id="output1">0</span>
+                    <span class="currency" data-i18n="currency">VND</span>
+                </span>
+            </div>
+
+            <div class="result-row" data-type="vat">
+                <span class="result-label" data-i18n="label_vat_amount">Thuế GTGT (VAT):</span>
+                <span class="result-value">
+                    <span id="output2">0</span>
+                    <span class="currency" data-i18n="currency">VND</span>
+                </span>
+            </div>
+
+            <div class="result-row" data-type="after">
+                <span class="result-label" data-i18n="label_price_after">Giá sau thuế:</span>
+                <span class="result-value">
+                    <span id="output3">0</span>
+                    <span class="currency" data-i18n="currency">VND</span>
+                </span>
+            </div>
+        </div>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>
